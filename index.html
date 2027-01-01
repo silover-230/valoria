@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mes 4 valeurs</title>
-<meta name="claude:search" content="Appli mobile en français pour trouver ses 4 valeurs personnelles. On trie 100 mots en swipant à droite ou à gauche, on les glisse depuis des nuages de mots dans 4 groupes, on donne un nom à chaque groupe, puis on écrit comment l'incarner au quotidien. À la fin, chaque valeur a son dessin et on télécharge un PDF. Style ciel bleu, nuages colorés et formes arrondies. Aussi : tri de cartes de valeurs, test des valeurs, values card sort.">
+<title>Valoria</title>
+<meta name="claude:search" content="Valoria, appli mobile en français pour trouver ses 4 valeurs personnelles. On trie 100 mots en swipant à droite ou à gauche, on les glisse depuis des nuages de mots dans 4 groupes, on donne un nom à chaque groupe, puis on écrit comment l'incarner au quotidien. À la fin, chaque valeur a son dessin et on télécharge un PDF. Style ciel bleu, nuages colorés et formes arrondies. Aussi : tri de cartes de valeurs, test des valeurs, values card sort.">
+<meta name="apple-mobile-web-app-title" content="Valoria">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#a9def3,#10263b);--ink:light-dark(#14304a,#eef8ff);--card:light-dark(#fff,#1d3d5a);--soft:light-dark(#d9f1fb,#2a5073);--btn:light-dark(#14304a,#ffd454);--onbtn:light-dark(#fff,#14304a);--dk:#14304a}
@@ -236,7 +239,7 @@ const V={
 home(){
   const t=S.updated&&(S.i||S.yes.length);
   return `<svg class="sky" viewBox="0 0 400 320" role="img" aria-label="Quatre nuages colorés : Santé, Liberté, Amitié, Créativité"><circle cx="205" cy="160" r="104" fill="#fff" opacity=".45"/>${cl(18,34,1,'#ff9a85','Santé')}${cl(208,12,.95,'#ffd454','Liberté')}${cl(28,178,.98,'#8ee0b8','Amitié')}${cl(206,168,1.02,'#f4a9d6','Créativité')}</svg>
-  <h1 tabindex="-1">Trouve tes 4 valeurs</h1>
+  <h1 tabindex="-1" style="font-size:44px">Valoria</h1><h2>Trouve tes 4 valeurs</h2>
   <p>Tu tries des mots, tu les regroupes (ou l'appli le fait pour toi), tu leur donnes un nom, puis tu décides comment les vivre au quotidien. Tu peux t'arrêter quand tu veux : tout est gardé.</p>
   <div class="end"><button class="go" data-a="resume">${t?(lived()?'Voir mes valeurs':'Reprendre où j\'en étais'):'Commencer'}</button>${t?'<button class="alt" data-a="ask">Tout recommencer</button>':''}</div>`},
 s0(){
@@ -325,10 +328,10 @@ const A={
     const say=t=>{const m=document.getElementById('msg');if(m)m.textContent=t};b.disabled=true;say('Je prépare ton PDF…');
     try{
       const data=await makePdf();
-      if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='Mes 4 valeurs.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('Ton PDF est prêt !');b.disabled=false;return}
+      if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='Valoria - Mes 4 valeurs.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('Ton PDF est prêt !');b.disabled=false;return}
       dl=dl||await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,8000,null))]);
       if(!dl)say('Le téléchargement n\'est pas disponible ici. Ouvre l\'appli dans Claude, connectée à ton compte.');
-      else{await dl.save({filename:'Mes 4 valeurs.pdf',data});say('Ton PDF est prêt !')}
+      else{await dl.save({filename:'Valoria - Mes 4 valeurs.pdf',data});say('Ton PDF est prêt !')}
     }catch(e){say(e?.code==='declined'?'Téléchargement annulé. Tu peux réessayer quand tu veux.':e?.code==='host_unavailable'?'Cette appli ne peut pas enregistrer de fichier. Ouvre la page dans un navigateur ou sur ton ordinateur.':'Le PDF n\'a pas pu être enregistré. Réessaie dans un instant.')}
     b.disabled=false},
   async copy(){const t=S.names.map((n,k)=>`${n.trim()}\n${S.how[k].trim()}`).join('\n\n'),m=document.getElementById('msg');try{await navigator.clipboard.writeText(t);m.textContent='Copié ! Tu peux le coller où tu veux.'}catch{m.textContent='La copie a été bloquée. Sélectionne le texte à la main.'}}
