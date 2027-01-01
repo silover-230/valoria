@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes 4 valeurs</title>
+<meta name="claude:search" content="Appli mobile en français pour trouver ses 4 valeurs personnelles. On trie 100 mots en swipant à droite ou à gauche, on les glisse depuis des nuages de mots dans 4 groupes, on donne un nom à chaque groupe, puis on écrit comment l'incarner au quotidien. À la fin, chaque valeur a son dessin et on télécharge un PDF. Style ciel bleu, nuages colorés et formes arrondies. Aussi : tri de cartes de valeurs, test des valeurs, values card sort.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#a9def3,#10263b);--ink:light-dark(#14304a,#eef8ff);--card:light-dark(#fff,#1d3d5a);--soft:light-dark(#d9f1fb,#2a5073);--btn:light-dark(#14304a,#ffd454);--onbtn:light-dark(#fff,#14304a);--dk:#14304a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.f{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:32px;outline:0}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#app{max-width:480px;min-height:100%;margin:auto;padding:12px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.go{background:var(--btn);color:var(--onbtn);border-radius:99px;padding:14px 26px;font-weight:800;width:100%}
+.go:disabled{opacity:.45;cursor:default}
+.alt{background:var(--card);border-radius:99px;padding:10px 18px;font-weight:700}
+.end{margin-top:auto;display:grid;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.c0{--c:#ff9a85}.c1{--c:#ffd454}.c2{--c:#8ee0b8}.c3{--c:#f4a9d6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* en-tête et accueil */
+nav{display:flex;gap:8px;align-items:center}
+nav button{flex:1;padding:0;display:grid;align-content:center;gap:5px;font-size:13px;font-weight:800}
+nav i{display:block;height:10px;border-radius:9px;background:var(--card);overflow:hidden}
+nav b{display:block;height:100%;border-radius:9px;background:var(--btn)}
+nav button:disabled{cursor:default;opacity:.65}
+.sky{width:100%;height:auto;max-height:46vh;display:block}
+.sky text{font:600 21px Fredoka,Nunito,sans-serif;fill:#14304a;text-anchor:middle}
+/* cartes */
+.deck{position:relative;flex:1;min-height:270px;max-height:430px;margin:4px 6px 12px}
+.sw{position:absolute;inset:0;border-radius:44px;background:var(--c);color:var(--dk);display:grid;place-items:center;text-align:center;padding:24px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.sw.b{transform:translateY(12px) scale(.94);opacity:.6;pointer-events:none}
+.sw .f{font-size:clamp(30px,9.5vw,44px);overflow-wrap:anywhere}
+.sw em{position:absolute;top:24px;font:600 22px Fredoka,sans-serif;background:#fff;border-radius:99px;padding:6px 18px;opacity:0}
+.sw .y{left:24px;transform:rotate(-8deg)}.sw .n{right:24px;transform:rotate(8deg)}
+.acts{display:flex;justify-content:center;align-items:center;gap:20px}
+.acts button{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.acts .u{width:54px;height:54px}.acts .ok{background:var(--btn);color:var(--onbtn)}
+.acts button:disabled{opacity:.35}
+svg.i{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+/* nuage et groupes */
+#cloud{position:relative;background:var(--card);border-radius:70px;padding:20px 14px 16px;margin-top:20px;min-height:160px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-content:center;align-items:center}
+#cloud::before,#cloud::after{content:"";position:absolute;background:var(--card);border-radius:50%;z-index:-1}
+#cloud::before{width:130px;height:110px;left:16%;top:-22px}#cloud::after{width:100px;height:84px;right:16%;top:-15px}
+#app.iso{isolation:isolate;gap:10px}.iso h1{font-size:27px}
+.w{background:var(--soft);border-radius:99px;padding:5px 14px;min-height:40px;font-weight:700;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.w.l{font-size:18px}.w.s{font-size:15px}
+.w[aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+.ghost{position:fixed;z-index:9;pointer-events:none;margin:0;background:var(--btn);color:var(--onbtn);left:0;top:0}
+.pg{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+.pg button{width:48px;height:44px;border-radius:99px;background:var(--card);display:grid;place-items:center}.pg button:disabled{opacity:.35}
+.pg svg.i{width:22px;height:22px}
+.gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g{background:var(--c);color:var(--dk);border-radius:30px;padding:4px 12px 8px;height:128px;overflow:hidden;cursor:pointer;border:4px solid transparent}
+.g.over{border-color:var(--dk)}
+.g>button{width:100%;min-height:32px;text-align:left;font-weight:800;font-size:15px;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g div{display:flex;flex-wrap:wrap;gap:5px}
+.x::after{content:"×";font-size:1.35em;line-height:0;margin-left:7px;position:relative;top:.1em}
+.g u{float:right;font-size:13px;margin-left:6px}
+.g span{background:#fff;border-radius:99px;padding:5px 11px;max-width:100%;cursor:pointer;font-size:14px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.g small{font-size:14px;font-weight:700;padding:3px 4px}
+button:disabled.alt{opacity:.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .alt{padding:8px 6px;font-size:16px;line-height:1.2}
+/* nommer, appliquer, bilan */
+.val{background:var(--c);color:var(--dk);border-radius:40px;padding:22px;display:grid;gap:14px}
+.val .tags{display:flex;flex-wrap:wrap;gap:7px}
+.val .tags button,.val .tags span{background:#fff;color:var(--dk);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.val label{font-weight:800}
+.val input,.val textarea,dialog input{width:100%;background:#fff;color:#14304a;border:0;border-radius:24px;padding:14px 18px;font-size:18px}
+.val textarea{min-height:170px;resize:vertical;line-height:1.45;display:block}
+::placeholder{color:#56708a;opacity:1}
+.hd{display:flex;gap:14px;align-items:center}.pic{flex:none;width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center}.pic svg{width:68px;height:68px}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.arts button{background:#fff;border-radius:24px;padding:8px;border:4px solid var(--soft)}.arts button[aria-pressed=true]{border-color:#f0503c}.arts svg{width:100%;height:auto;display:block}
+.val p.t{white-space:pre-wrap;overflow-wrap:anywhere}
+.val h2{font-size:27px;overflow-wrap:anywhere}
+dialog{border:0;border-radius:36px;background:var(--card);color:var(--ink);width:min(430px,calc(100% - 32px));padding:24px;max-height:84vh;overflow:auto}
+dialog::backdrop{background:#0a1b2bb0}
+dialog form{display:grid;gap:14px}
+dialog .tags{display:flex;flex-wrap:wrap;gap:8px}dialog .tags button{background:var(--soft);border-radius:99px;padding:6px 14px;font-weight:700}
+dialog .alt{background:var(--soft)}dialog input{background:var(--soft);color:var(--ink)}
+.msg{min-height:1.5em;font-weight:700;font-size:15px;text-align:center}
+</style>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<script>
+{
+const WORDS=`Amour|Amitié|Famille|Santé|Liberté|Créativité|Honnêteté|Respect|Courage|Humour|Curiosité|Justice|Paix|Nature|Aventure|Autonomie|Authenticité|Bienveillance|Gentillesse|Générosité|Gratitude|Confiance|Loyauté|Fidélité|Sincérité|Empathie|Écoute|Partage|Entraide|Solidarité|Tolérance|Égalité|Diversité|Engagement|Responsabilité|Persévérance|Patience|Discipline|Organisation|Ambition|Réussite|Excellence|Travail|Apprentissage|Connaissance|Sagesse|Réflexion|Ouverture d'esprit|Imagination|Art|Beauté|Musique|Lecture|Expression de soi|Originalité|Simplicité|Calme|Équilibre|Repos|Sérénité|Douceur|Sécurité|Stabilité|Confort|Plaisir|Joie|Fête|Jeu|Rire|Spontanéité|Énergie|Sport|Alimentation|Bien-être|Corps|Sommeil|Estime de soi|Affirmation de soi|Indépendance|Intimité|Tendresse|Passion|Communication|Appartenance|Tradition|Transmission|Spiritualité|Foi|Espoir|Optimisme|Pardon|Humilité|Dignité|Intégrité|Écologie|Animaux|Voyage|Découverte|Changement|Argent`.split('|');
+/* thèmes rangés en cercle : deux thèmes voisins vont bien ensemble */
+const THEMES=`Santé|Énergie|Sport|Alimentation|Bien-être|Corps|Sommeil
+Paix|Simplicité|Calme|Équilibre|Repos|Sérénité|Douceur|Patience|Sécurité|Stabilité|Confort
+Nature|Écologie|Animaux|Spiritualité|Foi|Espoir|Gratitude|Pardon|Humilité|Sagesse
+Respect|Justice|Solidarité|Tolérance|Égalité|Diversité|Dignité|Engagement
+Bienveillance|Gentillesse|Générosité|Empathie|Écoute|Partage|Entraide|Communication
+Amour|Amitié|Famille|Intimité|Tendresse|Appartenance|Tradition|Transmission
+Honnêteté|Authenticité|Confiance|Loyauté|Fidélité|Sincérité|Intégrité
+Courage|Responsabilité|Persévérance|Discipline|Organisation|Ambition|Réussite|Excellence|Travail|Argent
+Liberté|Autonomie|Indépendance|Estime de soi|Affirmation de soi
+Curiosité|Apprentissage|Connaissance|Réflexion|Ouverture d'esprit|Lecture|Aventure|Découverte|Voyage|Changement
+Créativité|Imagination|Art|Beauté|Musique|Expression de soi|Originalité|Passion
+Humour|Plaisir|Joie|Fête|Jeu|Rire|Spontanéité|Optimisme`.split('\n').map(l=>l.split('|'));
+const theme=w=>THEMES.findIndex(t=>t.includes(w)),dist=(a,b)=>{const d=Math.abs(a-b);return Math.min(d,12-d)};
+/* coupe le cercle en m groupes : thèmes proches ensemble, tailles équilibrées */
+function cluster(words,m){
+  let b=THEMES.map((t,i)=>({i,w:words.filter(x=>t.includes(x))})).filter(x=>x.w.length);
+  while(b.length<m){const k=b.reduce((a,x,i)=>x.w.length>b[a].w.length?i:a,0);if(!b[k]||b[k].w.length<2)break;const h=Math.ceil(b[k].w.length/2);b.splice(k,1,{i:b[k].i,w:b[k].w.slice(0,h)},{i:b[k].i,w:b[k].w.slice(h)})}
+  const n=b.length;if(n<=m)return b.map(x=>x.w);
+  let best=null,low=Infinity;
+  const tryCuts=c=>{let cost=0;const gs=c.map((a,j)=>{const z=j<m-1?c[j+1]:c[0]+n,g=[];for(let q=a;q<z;q++)g.push(b[q%n]);const size=g.reduce((t,x)=>t+x.w.length,0);cost+=size*size/words.length+1.5*((g[g.length-1].i-g[0].i+12)%12);return g.flatMap(x=>x.w)});if(cost<low){low=cost;best=gs}};
+  const pick=(c,from)=>{if(c.length===m)return tryCuts(c);for(let q=from;q<n;q++)pick([...c,q],q+1)};
+  pick([],0);return best;
+}
+const STEPS=['Choisir','Grouper','Nommer','Vivre'],KEY='mes-4-valeurs',PAGE=8;
+const app=document.getElementById('app'),dlg=document.getElementById('dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const X=ico('M6 6l12 12M18 6L6 18'),OK=ico('M4.500 12.500l5 5L19.500 7'),UN=ico('M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4'),L=ico('M15 5l-7 7 7 7'),R=ico('M9 5l7 7-7 7');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({v:1,order:mix(WORDS),i:0,yes:[],grp:{},names:['','','',''],how:['','','',''],scr:'home',k:0,updated:0});
+const valid=s=>s&&s.v===1&&Array.isArray(s.order)&&Array.isArray(s.yes)&&s.grp&&Array.isArray(s.names)&&Array.isArray(s.how);
+let S=fresh(),sel=null,page=0,ref=null,timer=0,busy=false,again=false,before=null,hadLocal=false;
+
+/* sauvegarde : appareil + espace privé du compte */
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}clearTimeout(timer);timer=setTimeout(push,900)}
+async function push(){if(!ref||!S.updated)return;if(busy){again=true;return}busy=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch{}busy=false;if(again){again=false;push()}}
+addEventListener('visibilitychange',()=>{if(document.hidden&&S.updated){clearTimeout(timer);push()}});
+async function sync(){
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const r=db.doc('data/users/'+id+'/valeurs'),snap=await r.get();
+    if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));
+      if(valid(d)&&(!hadLocal||d.updated>S.updated)){S=d;S.scr='home';try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(dlg.open)dlg.close();render()}
+    }else if(snap.metadata&&snap.metadata.fromCache)return;
+    ref=r;if(S.updated)push();
+  }catch{}
+}
+
+const inG=g=>S.yes.filter(w=>S.grp[w]===g),free=()=>S.yes.filter(w=>S.grp[w]===undefined);
+const full=()=>[0,1,2,3].every(g=>inG(g).length),named=()=>full()&&S.names.every(n=>n.trim()),lived=()=>named()&&S.how.every(n=>n.trim());
+const can=[()=>true,()=>S.yes.length>=4,full,named];
+const go=(scr,k=0)=>{S.scr=scr;S.k=k;sel=null;before=null;save();render();scrollTo(0,0);app.querySelector('h1')?.focus({preventScroll:true})};
+function nav(n){
+  const p=[S.i/S.order.length,S.yes.length?1-free().length/S.yes.length:0,S.names.filter(x=>x.trim()).length/4,S.how.filter(x=>x.trim()).length/4];
+  return `<nav aria-label="Étapes">${STEPS.map((t,i)=>`<button data-a="step" data-v="${i}" ${can[i]()?'':'disabled'} ${i===n?'aria-current="step"':''}><i><b style="width:${Math.round(p[i]*100)}%"></b></i>${t}</button>`).join('')}</nav>`}
+const cl=(x,y,s,c,t)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${c}" d="M34 104C4 104-6 66 22 54 18 22 58 8 76 28 96-6 150 6 148 42c36-4 46 62 6 62z"/><path fill="#14304a" opacity=".1" d="M34 104C14 104 4 88 6 74c20 16 120 20 168-8 8 16 0 38-20 38z"/><text x="90" y="74">${t}</text></g>`;
+
+/* dessins : clé, nom, tracé dans 200 x 200, mots qui l'appellent */
+const K='fill="none" stroke="#14304a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"',HEART='M100 164C20 112 28 50 68 50c18 0 28 12 32 22 4-10 14-22 32-22 40 0 48 62-32 114z';
+const ART=[
+['pomme','Pomme',`<path fill="#f0503c" d="M100 66C64 42 30 66 34 108c4 38 32 66 50 62 10-3 22-3 32 0 18 4 46-24 50-62 4-42-30-66-66-42z"/><path fill="#fff" opacity=".4" d="M52 92c2-14 12-20 20-20-10 8-12 18-12 30z"/><path ${K} d="M100 66c0-16 4-26 12-34"/><path fill="#3fae6c" d="M112 48c8-22 30-24 42-20-4 18-22 28-42 20z"/>`,'sante aliment nourriture manger bien-etre'],
+['lune','Lune',`<path fill="#ffd454" d="M122 32a70 70 0 1036 104A58 58 0 01122 32z"/><path fill="#5bb8dc" d="M58 168c-24 0-26-30-4-32 2-24 36-28 44-8 20-8 34 8 28 22 16 2 14 18 0 18z"/><path fill="#14304a" d="M150 52l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>`,'paix calme repos sommeil dormir serenite douceur patience tranquill'],
+['arbre','Arbre',`<path fill="#9a6440" d="M88 108h24l6 66H82z"/><circle cx="68" cy="92" r="34" fill="#3fae6c"/><circle cx="132" cy="92" r="34" fill="#2f9a5c"/><circle cx="100" cy="62" r="38" fill="#57c482"/><path ${K} stroke="#14304a" d="M52 176h96"/>`,'nature ecologie planete stabilite equilibre'],
+['balance','Balance',`<path ${K} d="M100 36v128M66 168h68M44 62h112M44 62l-20 52h40zM156 62l-20 52h40z"/><path fill="#ffd454" stroke="#14304a" stroke-width="5" d="M20 114h48a24 20 0 01-48 0zM132 114h48a24 20 0 01-48 0z"/><circle cx="100" cy="36" r="10" fill="#f0503c"/>`,'justice egalite respect equite dignite tolerance'],
+['bulles','Bulles',`<path fill="#5bb8dc" d="M50 34h78a24 24 0 0124 24v28a24 24 0 01-24 24H76l-30 24 4-26a24 24 0 01-22-22V58a24 24 0 0122-24z"/><path fill="#ffd454" d="M104 84h46a22 22 0 0122 22v22a22 22 0 01-18 22l4 22-28-22h-26a22 22 0 01-22-22v-22a22 22 0 0122-22z"/><path fill="#f0503c" transform="translate(97 82) scale(.32)" d="${HEART}"/>`,'communication ecoute empathie partage bienveillance gentillesse'],
+['coeur','Cœur',`<path fill="#f0503c" d="${HEART}"/><path fill="#ff9a85" d="M52 92c-4-20 6-30 18-30-8 8-10 18-8 30z"/><path fill="#f4a9d6" transform="translate(112 14) scale(.38)" d="${HEART}"/>`,'amour amitie tendresse intimite couple relation lien'],
+['bouclier','Bouclier',`<path fill="#3f86d8" d="M100 26c20 16 42 20 62 20 4 62-16 106-62 128-46-22-66-66-62-128 20 0 42-4 62-20z"/><path fill="#2c6bb6" d="M100 26c20 16 42 20 62 20 4 62-16 106-62 128z"/><path ${K} style="stroke:#fff;stroke-width:13" d="M70 100l22 22 40-44"/>`,'honnete confiance loyaute fidelite sincerite integrite securite verite protection'],
+['montagne','Montagne',`<path fill="#3f86d8" d="M14 164L78 62l60 102z"/><path fill="#2c6bb6" d="M76 164l48-76 62 76z"/><path fill="#fff" d="M78 62l22 37-14-4-10 10-10-10-10 2z" stroke="#14304a" stroke-width="3"/><path ${K} d="M78 62V24"/><path fill="#f0503c" d="M81 24l36 12-36 12z"/>`,'courage ambition reussite perseverance travail effort discipline depassement'],
+['papillon','Papillon',`<path fill="#f0503c" d="M98 96C78 40 26 30 24 66c-2 30 34 46 74 40z"/><path fill="#ffd454" d="M98 104c-40-4-60 20-50 44 12 24 46 8 50-34z"/><path fill="#ff8a73" d="M102 96c20-56 72-66 74-30 2 30-34 46-74 40z"/><path fill="#ffe08a" d="M102 104c40-4 60 20 50 44-12 24-46 8-50-34z"/><path ${K} d="M100 84v62M100 84L84 54M100 84l16-30"/>`,'liberte libre autonomie independance estime affirmation changement'],
+['livre','Livre',`<path fill="#3f86d8" d="M20 56h160v104H20z"/><path fill="#fff" stroke="#14304a" stroke-width="5" stroke-linejoin="round" d="M100 62C80 46 50 44 30 48v98c22-4 50-2 70 12 20-14 48-16 70-12V48c-20-4-50-2-70 14zM100 62v96"/><path ${K} style="stroke-width:5" d="M46 74c12-2 26 0 38 6M46 98c12-2 26 0 38 6M116 80c12-6 26-8 38-6M116 104c12-6 26-8 38-6"/>`,'connaissance savoir apprentissage apprendre lecture curiosite sagesse etude reflexion'],
+['palette','Palette',`<path fill="#d79a62" d="M100 34c-46 0-78 30-78 68s34 64 70 64c20 0 12-20 18-30 8-14 30-2 48-10 12-6 20-16 20-32 0-34-34-60-78-60z"/><circle cx="62" cy="88" r="13" fill="#f0503c"/><circle cx="92" cy="62" r="13" fill="#ffd454"/><circle cx="130" cy="68" r="13" fill="#3fae6c"/><circle cx="62" cy="124" r="13" fill="#3f86d8"/>`,'creativ creation imagination art dessin originalite beaute passion expression'],
+['soleil','Soleil',`<path ${K} style="stroke:#f59a23;stroke-width:12" d="M100 18v16M100 166v16M18 100h16M166 100h16M42 42l12 12M146 146l12 12M158 42l-12 12M54 146l-12 12"/><circle cx="100" cy="100" r="50" fill="#ffd454"/><circle cx="82" cy="92" r="6" fill="#14304a"/><circle cx="118" cy="92" r="6" fill="#14304a"/><path ${K} d="M78 112c10 16 34 16 44 0"/>`,'joie humour rire plaisir optimisme bonheur energie espoir fete spontane'],
+['montgolfiere','Montgolfière',`<path fill="#f0503c" d="M100 18c-40 0-62 28-62 58 0 32 30 48 46 66h32c16-18 46-34 46-66 0-30-22-58-62-58z"/><path fill="#ffd454" d="M100 18c-18 0-28 28-28 58 0 32 12 48 18 66h20c6-18 18-34 18-66 0-30-10-58-28-58z"/><path ${K} style="stroke-width:4" d="M88 142v16M112 142v16"/><path fill="#9a6440" d="M82 156h36l-4 26H86z"/>`,'aventure voyage decouverte exploration'],
+['maison','Maison',`<path fill="#ffd454" d="M44 92h112v78H44z"/><path fill="#f0503c" d="M100 28l80 70H20z"/><path fill="#14304a" d="M86 126h28v44H86z"/><path fill="#fff" transform="translate(80 66) scale(.2)" d="${HEART}"/>`,'famille foyer maison confort appartenance tradition transmission'],
+['musique','Musique',`<path ${K} style="stroke-width:12" d="M72 142V50l80-18v92"/><ellipse cx="54" cy="144" rx="24" ry="18" fill="#f0503c"/><ellipse cx="134" cy="126" rx="24" ry="18" fill="#3f86d8"/>`,'musique chant danse'],
+['patte','Patte',`<g fill="#9a6440"><path d="M100 96c24 0 46 30 42 52-4 20-26 14-42 14s-38 6-42-14c-4-22 18-52 42-52z"/><ellipse cx="44" cy="92" rx="15" ry="20"/><ellipse cx="78" cy="58" rx="16" ry="22"/><ellipse cx="122" cy="58" rx="16" ry="22"/><ellipse cx="156" cy="92" rx="15" ry="20"/></g>`,'animaux animal chat chien'],
+['haltere','Haltère',`<path ${K} style="stroke-width:14" d="M50 100h100"/><g fill="#3f86d8"><rect x="42" y="52" width="26" height="96" rx="11"/><rect x="132" y="52" width="26" height="96" rx="11"/></g><g fill="#f0503c"><rect x="20" y="70" width="20" height="60" rx="9"/><rect x="160" y="70" width="20" height="60" rx="9"/></g>`,'sport corps exercice mouvement force'],
+['manette','Manette',`<path fill="#3f86d8" d="M58 58h84c30 0 42 40 42 70 0 26-26 28-38 8l-8-12H62l-8 12c-12 20-38 18-38-8 0-30 12-70 42-70z"/><path ${K} style="stroke:#fff;stroke-width:10" d="M62 78v28M48 92h28"/><circle cx="128" cy="100" r="9" fill="#ffd454"/><circle cx="148" cy="82" r="9" fill="#f0503c"/>`,'jeu jeux jouer gaming'],
+['etoile','Étoile',`<path fill="#ffd454" stroke="#f59a23" stroke-width="7" stroke-linejoin="round" d="M100 24l23 48 53 7-39 37 10 52-47-25-47 25 10-52-39-37 53-7z"/>`,'']
+];
+const BYTHEME=['pomme','lune','arbre','balance','bulles','coeur','bouclier','montagne','papillon','livre','palette','soleil'];
+const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const artOf=w=>{const t=plain(w).split(/[^a-z-]+/).filter(x=>x.length>2);return ART.find(a=>a[3]&&a[3].split(' ').some(k=>t.some(x=>k.length<5?x===k:x.startsWith(k))))?.[0]};
+function art(k){
+  const own=S.art&&S.art[k];if(own&&ART.some(a=>a[0]===own))return own;
+  const a=artOf(S.names[k]);if(a)return a;
+  const n={};inG(k).map(theme).filter(t=>t>=0).forEach(t=>n[t]=(n[t]||0)+1);
+  const t=Object.keys(n).sort((x,y)=>n[y]-n[x])[0];return t===undefined?'etoile':BYTHEME[t];
+}
+const draw=id=>`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" aria-hidden="true">${ART.find(a=>a[0]===id)[2]}</svg>`;
+
+/* PDF : pages A4 dessinées en image, puis assemblées */
+async function makePdf(){
+  try{await Promise.all([document.fonts.load('600 48px Fredoka'),document.fonts.load('500 27px Nunito')])}catch{}
+  const W=1240,H=1754,Z=1.5,CO=['#ff9a85','#ffd454','#8ee0b8','#f4a9d6'],INK='#14304a',T='600 48px Fredoka,Nunito,sans-serif',imgs=[];let B,LH;
+  const m=document.createElement('canvas').getContext('2d');
+  const wrap=(t,f,w)=>{m.font=f;const out=[];for(const para of t.split('\n')){let l='';for(let x of para.split(/\s+/)){if(l&&m.measureText(l+' '+x).width>w){out.push(l);l=''}while(m.measureText(x).width>w){let n=x.length;while(n>1&&m.measureText(x.slice(0,n)).width>w)n--;out.push(x.slice(0,n));x=x.slice(n)}l=l?l+' '+x:x}out.push(l)}return out};
+  for(let k=0;k<4;k++){const img=new Image();img.src='data:image/svg+xml,'+encodeURIComponent(draw(art(k)));await img.decode();imgs.push(img)}
+  /* le plus grand texte qui tient sur une page, sinon taille moyenne sur plusieurs pages */
+  const layout=fs=>{
+    B=`500 ${fs}px Nunito,sans-serif`;LH=Math.round(fs*1.4);const cards=[],max=Math.floor(1180/LH);
+    for(let k=0;k<4;k++){const ls=wrap(S.how[k].trim(),B,770);
+      for(let q=0;q<ls.length;q+=max){const t=wrap(S.names[k].trim()+(q?' (suite)':''),T,770),l=ls.slice(q,q+max),c=t.length*54+14+l.length*LH;cards.push({k,img:imgs[k],t,l,c,h:Math.max(270,c+56)})}}
+    const pages=[[]];let y=190;
+    for(const c of cards){if(y+c.h>H-60&&pages[pages.length-1].length){pages.push([]);y=60}pages[pages.length-1].push(c);y+=c.h+24}
+    return pages};
+  let pages;for(const fs of [38,34,30,27]){pages=layout(fs);if(pages.length===1)break}
+  if(pages.length>1)pages=layout(32);
+  if(pages.length===1){const p=pages[0],extra=(H-60-190-24*(p.length-1)-p.reduce((a,c)=>a+c.h,0))/p.length;p.forEach(c=>c.h+=extra)}
+  const jpgs=[];
+  for(const [n,p] of pages.entries()){
+    const cv=document.createElement('canvas');cv.width=W*Z;cv.height=H*Z;const x=cv.getContext('2d');x.scale(Z,Z);
+    x.fillStyle='#a9def3';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';let y=60;
+    if(!n){x.fillStyle='#fff';for(const [dx,dy,z] of [[930,34,1.35],[790,92,.7]]){x.save();x.translate(dx,dy);x.scale(z,z);x.fill(new Path2D('M34 104C4 104-6 66 22 54 18 22 58 8 76 28 96-6 150 6 148 42c36-4 46 62 6 62z'));x.restore()}x.fillStyle=INK;x.font='600 76px Fredoka,Nunito,sans-serif';x.fillText('Mes 4 valeurs',64,136);y=190}
+    for(const c of p){
+      x.fillStyle=CO[c.k];x.beginPath();x.roundRect(60,y,1120,c.h,56);x.fill();
+      const cy=y+Math.min(c.h/2,220);x.fillStyle='#fff';x.beginPath();x.arc(220,cy,118,0,7);x.fill();x.drawImage(c.img,135,cy-85,170,170);
+      let ty=y+(c.h-c.c)/2;x.fillStyle=INK;x.font=T;for(const l of c.t){x.fillText(l,370,ty+42);ty+=54}ty+=14;x.font=B;for(const l of c.l){x.fillText(l,370,ty+LH*.72);ty+=LH}
+      y+=c.h+24;
+    }
+    jpgs.push(new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.93))).arrayBuffer()));
+  }
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=d=>{const u=typeof d==='string'?enc.encode(d):d;parts.push(u);len+=u.length},obj=(i,...d)=>{off[i]=len;add(i+' 0 obj\n');d.forEach(add);add('\nendobj\n')};
+  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R/Lang(fr)>>');obj(2,`<</Type/Pages/Count ${jpgs.length}/Kids[${jpgs.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+  jpgs.forEach((j,i)=>{const a=3+i*3,c='q 595 0 0 842 0 0 cm /I Do Q';
+    obj(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+1} 0 R>>>>/Contents ${a+2} 0 R>>`);
+    obj(a+1,`<</Type/XObject/Subtype/Image/Width ${W*Z}/Height ${H*Z}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`,j,'\nendstream');
+    obj(a+2,`<</Length ${c.length}>>\nstream\n${c}\nendstream`)});
+  const at=len,N=off.length;add(`xref\n0 ${N}\n0000000000 65535 f \n${off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+let dl=null;window.claude?.use?.('downloads').then(d=>{dl=d},()=>{});
+
+const V={
+home(){
+  const t=S.updated&&(S.i||S.yes.length);
+  return `<svg class="sky" viewBox="0 0 400 320" role="img" aria-label="Quatre nuages colorés : Santé, Liberté, Amitié, Créativité"><circle cx="205" cy="160" r="104" fill="#fff" opacity=".45"/>${cl(18,34,1,'#ff9a85','Santé')}${cl(208,12,.95,'#ffd454','Liberté')}${cl(28,178,.98,'#8ee0b8','Amitié')}${cl(206,168,1.02,'#f4a9d6','Créativité')}</svg>
+  <h1 tabindex="-1">Trouve tes 4 valeurs</h1>
+  <p>Tu tries des mots, tu les regroupes (ou l'appli le fait pour toi), tu leur donnes un nom, puis tu décides comment les vivre au quotidien. Tu peux t'arrêter quand tu veux : tout est gardé.</p>
+  <div class="end"><button class="go" data-a="resume">${t?(lived()?'Voir mes valeurs':'Reprendre où j\'en étais'):'Commencer'}</button>${t?'<button class="alt" data-a="ask">Tout recommencer</button>':''}</div>`},
+s0(){
+  const n=S.yes.length,done=S.i>=S.order.length;
+  return nav(0)+(done?`<h1 tabindex="-1">${n>=4?'Tri terminé, bravo !':'Encore quelques mots'}</h1><p>${n>=4?`Tu as gardé ${n} mots. Place aux nuages.`:`Il faut au moins 4 mots pour continuer, tu en as gardé ${n}.`}</p>
+  <div class="val c1"><div class="tags">${S.yes.map(w=>`<span>${esc(w)}</span>`).join('')||'<span>Aucun mot gardé</span>'}</div></div>
+  <div class="end"><button class="alt" data-a="undo">Revoir la dernière carte</button>${n<S.order.length?'<button class="alt" data-a="retry">Repasser les mots refusés</button>':''}<button class="go" data-a="step" data-v="1" ${n>=4?'':'disabled'}>Grouper mes mots</button></div>`
+  :`<h1 tabindex="-1">Ce mot te parle ?</h1><div class="deck" id="deck"></div>
+  <div class="acts"><button data-a="no" aria-label="Non, refuser">${X}</button><button class="u" data-a="undo" aria-label="Annuler la dernière carte">${UN}</button><button class="ok" data-a="yes" aria-label="Oui, garder">${OK}</button></div>
+  <p class="msg" id="count" aria-live="polite"></p><button class="alt" id="early" data-a="step" data-v="1">J'ai assez de mots, je passe à la suite</button>`)},
+s1(){
+  const f=free(),pages=Math.max(1,Math.ceil(f.length/PAGE));page=Math.min(page,pages-1);
+  return nav(1)+`<h1 tabindex="-1">Regroupe tes mots</h1><p>${sel?`Touche le groupe où ranger « ${esc(sel)} ».`:'Glisse ensemble ceux qui se ressemblent.'}</p>
+  <div id="cloud">${f.slice(page*PAGE,page*PAGE+PAGE).map(w=>`<button class="w ${['','l','s'][w.length%3]}" data-w="${esc(w)}" aria-pressed="${sel===w}">${esc(w)}</button>`).join('')||'<p class="f">Tous tes mots sont rangés</p>'}</div>
+  <div class="pg"><button data-a="prev" aria-label="Nuage précédent" ${page?'':'disabled'}>${L}</button><span>Nuage ${page+1} sur ${pages}, ${f.length} ${f.length>1?'mots':'mot'} à ranger</span><button data-a="next" aria-label="Nuage suivant" ${page<pages-1?'':'disabled'}>${R}</button></div>
+  <div class="gs">${[0,1,2,3].map(g=>{const a=inG(g);return `<div class="g c${g}" data-g="${g}"><button>${a.length?`<u>Voir ${a.length}</u>`:''}${esc(S.names[g].trim()||'Groupe '+(g+1))}</button><div>${a.slice(-4).reverse().map(w=>`<span class="x" data-w="${esc(w)}">${esc(w)}</span>`).join('')||'<small>Dépose un mot ici</small>'}</div></div>`}).join('')}</div>
+  <div class="end"><div class="two">${before?'<button class="alt" data-a="unauto">Annuler le rangement</button>':`<button class="alt" data-a="auto" ${f.some(w=>theme(w)>=0)?'':'disabled'}>Ranger pour moi</button>`}<button class="alt" data-a="add">Ajouter un mot</button></div><button class="go" data-a="step" data-v="2" ${full()?'':'disabled'}>Nommer mes valeurs</button><p class="msg">${!full()?'Mets au moins un mot dans chaque groupe.':before?'Voilà une proposition. Pas d\'accord ? Touche la croix d\'un mot pour l\'enlever.':f.length?'Tu peux laisser des mots dans le nuage.':''}</p></div>`},
+s2(){
+  const k=S.k;
+  return nav(2)+`<h1 tabindex="-1">Quel nom pour ce groupe ?</h1><p>Valeur ${k+1} sur 4. Trouve le mot qui résume les autres.</p>
+  <div class="val c${k}"><label for="name">Ma valeur</label><input id="name" maxlength="40" autocomplete="off" placeholder="Par exemple : Santé" value="${esc(S.names[k])}"><p>Ou touche un de tes mots pour le choisir :</p><div class="tags">${inG(k).map(w=>`<button data-a="pick" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>
+  <div class="end"><button class="go" data-a="nextk" ${S.names[k].trim()?'':'disabled'}>${k<3?'Valeur suivante':'Passer au quotidien'}</button><button class="alt" data-a="prevk">Retour</button></div>`},
+s3(){
+  const k=S.k;
+  return nav(3)+`<h1 tabindex="-1">Comment la vivre au quotidien ?</h1>
+  <div class="val c${k}"><h2>${esc(S.names[k])}</h2><div class="tags">${inG(k).slice(0,8).map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+  <label for="how">Comment est-ce que je souhaite incarner cette valeur au quotidien ?</label><textarea id="how" maxlength="1500" placeholder="Exemple pour la santé : je mange sainement et je fais de l'exercice, tout en m'accordant une touche de plaisir et de repos.">${esc(S.how[k])}</textarea></div>
+  <p>En panne d'idées ? Pense à un petit geste facile, à une chose à laquelle dire non, ou à un moment rien que pour toi.</p>
+  <div class="end"><button class="go" data-a="nextk" ${S.how[k].trim()?'':'disabled'}>${k<3?'Valeur suivante':'Voir mes 4 valeurs'}</button><button class="alt" data-a="prevk">Retour</button></div>`},
+fin(){
+  return `<h1 tabindex="-1">Mes 4 valeurs</h1>${[0,1,2,3].map(k=>`<section class="val c${k}"><div class="hd"><div class="pic">${draw(art(k))}</div><h2>${esc(S.names[k])}</h2></div><p class="t">${esc(S.how[k].trim())}</p><div class="tags"><button data-a="edit" data-v="2" data-k="${k}">Changer le nom</button><button data-a="edit" data-v="3" data-k="${k}">Modifier le texte</button><button data-a="arts" data-v="${k}">Changer le dessin</button></div></section>`).join('')}
+  <div class="end"><button class="go" data-a="pdf">Télécharger en PDF</button><button class="alt" data-a="copy">Copier mes valeurs</button><p class="msg" id="msg" role="status"></p><button class="alt" data-a="step" data-v="1">Revoir mes groupes</button><button class="alt" data-a="ask">Tout recommencer</button></div>`}
+};
+function render(){app.className=S.scr==='s1'?'iso':'';app.innerHTML=(V[S.scr]||V.home)();if(S.scr==='s0'&&S.i<S.order.length)deck()}
+function deck(){
+  const d=document.getElementById('deck'),card=(j,c)=>S.order[j]?`<div class="sw c${j%4} ${c}">${c?'':'<em class="y">Oui</em><em class="n">Non</em>'}<span class="f">${esc(S.order[j])}</span></div>`:'';
+  d.innerHTML=card(S.i+1,'b')+card(S.i,'');
+  const n=S.yes.length;
+  document.getElementById('count').textContent=`Mot ${S.i+1} sur ${S.order.length}, ${n} ${n>1?'gardés':'gardé'}`;
+  document.getElementById('early').style.visibility=n>=8?'visible':'hidden';
+  app.querySelector('[data-a=undo]').disabled=!S.i;
+  app.querySelector('nav b').style.width=S.i/S.order.length*100+'%';app.querySelectorAll('nav button')[1].disabled=n<4;
+}
+function decide(yes){
+  if(S.i>=S.order.length)return;
+  const top=app.querySelector('.sw:not(.b)'),from=top.style.transform||'none',w=S.order[S.i];
+  S.yes=S.yes.filter(x=>x!==w);if(yes)S.yes.push(w);else delete S.grp[w];S.i++;save();
+  if(S.i>=S.order.length)return render();
+  deck();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){top.style.pointerEvents='none';top.classList.add('b');top.style.opacity=1;top.style.zIndex=2;document.getElementById('deck').append(top);
+    top.animate([{transform:from},{transform:`translateX(${yes?115:-115}%) rotate(${yes?18:-18}deg)`,opacity:0}],{duration:240,easing:'ease-in'}).onfinish=()=>top.remove()}
+}
+const place=(w,g)=>{before=null;if(g===null)delete S.grp[w];else{delete S.grp[w];S.grp[w]=g;S.yes=S.yes.filter(x=>x!==w).concat(w)}sel=null;save();render()};
+function sheet(html){dlg.innerHTML=`<form method="dialog">${html}</form>`;if(!dlg.open)dlg.showModal()}
+function group(g){const a=inG(g);sheet(`<h2>${esc(S.names[g].trim()||'Groupe '+(g+1))}</h2><p>${a.length?'Touche un mot pour le remettre dans le nuage.':'Ce groupe est encore vide. Glisse un mot dedans.'}</p><div class="tags">${a.map(w=>`<button type="button" class="x" data-a="out" data-g="${g}" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div><button class="go">Fermer</button>`)}
+
+const A={
+  step:v=>{const n=+v;if(can[n]())go('s'+n)},
+  resume(){if(lived())return go('fin');if(named())return go('s3',Math.max(0,S.how.findIndex(x=>!x.trim())));if(full()&&S.names.some(x=>x.trim()))return go('s2',S.names.findIndex(x=>!x.trim()));go(Object.keys(S.grp).length&&S.yes.length>=4?'s1':'s0')},
+  yes(){decide(true)},no(){decide(false)},
+  undo(){if(!S.i)return;S.i--;const w=S.order[S.i];S.yes=S.yes.filter(x=>x!==w);delete S.grp[w];save();render()},
+  retry(){const no=S.order.filter(w=>!S.yes.includes(w)),yes=S.order.filter(w=>S.yes.includes(w));S.order=yes.concat(mix(no));S.i=yes.length;save();render()},
+  prev(){page--;render()},next(){page++;render()},
+  auto(){
+    const was={...S.grp};let rest=free().filter(w=>theme(w)>=0);const empty=[0,1,2,3].filter(g=>!inG(g).length);
+    const ref4=[0,1,2,3].map(g=>inG(g).map(theme).filter(t=>t>=0)),near=w=>ref4.map((t,g)=>[t.length?t.reduce((a,x)=>a+dist(x,theme(w)),0)/t.length:99,g]).sort((a,b)=>a[0]-b[0])[0];
+    const put=w=>{const [d,g]=near(w);if(d<99)S.grp[w]=g};
+    if(empty.length){
+      let far=empty.length===4?rest:rest.filter(w=>near(w)[0]>1);if(far.length<empty.length)far=[...rest].sort((a,b)=>near(b)[0]-near(a)[0]).slice(0,Math.max(far.length,empty.length));
+      cluster(far,empty.length).forEach((ws,j)=>ws.forEach(w=>S.grp[w]=empty[j]));rest=rest.filter(w=>!far.includes(w));
+    }
+    rest.forEach(put);sel=null;page=0;before=was;save();render()},
+  unauto(){S.grp=before;before=null;save();render()},
+  add(){sheet(`<h2>Ajouter un mot</h2><label for="own">Un mot important qui manquait dans la liste</label><input id="own" maxlength="30" autocomplete="off"><button class="go" type="button" data-a="addok">Ajouter</button><button class="alt">Annuler</button>`);document.getElementById('own').focus()},
+  addok(){const w=document.getElementById('own').value.trim();if(!w)return;const old=S.yes.concat(S.order).find(x=>x.toLowerCase()===w.toLowerCase())||w;if(!S.yes.includes(old))S.yes.push(old);before=null;dlg.close();page=Math.floor(Math.max(0,free().indexOf(old))/PAGE);save();render()},
+  out(v,b){place(v,null);group(+b.dataset.g)},
+  pick(v){S.names[S.k]=v;save();render()},
+  nextk(){if(S.scr==='s2')S.k<3?go('s2',S.k+1):go('s3');else if(S.k<3)go('s3',S.k+1);else{const m=S.how.findIndex(x=>!x.trim());m<0?go('fin'):go('s3',m)}},
+  prevk(){S.k?go(S.scr,S.k-1):S.scr==='s2'?go('s1'):go('s2',3)},
+  edit:(v,b)=>go('s'+v,+b.dataset.k),
+  ask(){sheet('<h2>Tout recommencer ?</h2><p>Tes mots, tes groupes et tes textes seront effacés.</p><button class="go" type="button" data-a="wipe">Oui, tout effacer</button><button class="alt">Non, je garde tout</button>')},
+  wipe(){S=fresh();hadLocal=true;page=0;dlg.close();go('home')},
+  arts(v){sheet(`<h2>Quel dessin pour ${esc(S.names[+v])} ?</h2><div class="arts">${ART.map(a=>`<button type="button" data-a="setart" data-k="${v}" data-v="${a[0]}" aria-label="${a[1]}" aria-pressed="${art(+v)===a[0]}">${draw(a[0])}</button>`).join('')}</div><button class="alt">Fermer</button>`)},
+  setart(v,b){const a=S.art?[...S.art]:[null,null,null,null];a[+b.dataset.k]=v;S.art=a;dlg.close();save();render()},
+  async pdf(v,b){
+    const say=t=>{const m=document.getElementById('msg');if(m)m.textContent=t};b.disabled=true;say('Je prépare ton PDF…');
+    try{
+      const data=await makePdf();
+      if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='Mes 4 valeurs.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('Ton PDF est prêt !');b.disabled=false;return}
+      dl=dl||await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,8000,null))]);
+      if(!dl)say('Le téléchargement n\'est pas disponible ici. Ouvre l\'appli dans Claude, connectée à ton compte.');
+      else{await dl.save({filename:'Mes 4 valeurs.pdf',data});say('Ton PDF est prêt !')}
+    }catch(e){say(e?.code==='declined'?'Téléchargement annulé. Tu peux réessayer quand tu veux.':e?.code==='host_unavailable'?'Cette appli ne peut pas enregistrer de fichier. Ouvre la page dans un navigateur ou sur ton ordinateur.':'Le PDF n\'a pas pu être enregistré. Réessaie dans un instant.')}
+    b.disabled=false},
+  async copy(){const t=S.names.map((n,k)=>`${n.trim()}\n${S.how[k].trim()}`).join('\n\n'),m=document.getElementById('msg');try{await navigator.clipboard.writeText(t);m.textContent='Copié ! Tu peux le coller où tu veux.'}catch{m.textContent='La copie a été bloquée. Sélectionne le texte à la main.'}}
+};
+let drag=null,block=false;
+document.addEventListener('click',e=>{
+  if(block){block=false;e.preventDefault();return}
+  const b=e.target.closest('[data-a]');if(b)return void(b.disabled||A[b.dataset.a](b.dataset.v,b));
+  const c=e.target.closest('.g span');if(c&&!sel)return place(c.dataset.w,null);
+  const g=e.target.closest('.g');if(g)return sel?place(sel,+g.dataset.g):group(+g.dataset.g);
+  const w=e.target.closest('#cloud .w');if(w){sel=sel===w.dataset.w?null:w.dataset.w;render();[...app.querySelectorAll('#cloud .w')].find(x=>x.dataset.w===w.dataset.w)?.focus({preventScroll:true})}
+});
+document.addEventListener('submit',e=>{if(document.getElementById('own')&&e.submitter?.textContent!=='Annuler'){e.preventDefault();A.addok()}});
+document.addEventListener('keydown',e=>{
+  if(e.target.id==='own'&&e.key==='Enter'){e.preventDefault();return A.addok()}
+  if(e.target.id==='name'&&e.key==='Enter'&&S.names[S.k].trim())return A.nextk();
+  if(S.scr==='s0'&&!dlg.open&&S.i<S.order.length){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)}
+});
+document.addEventListener('input',e=>{const f=e.target.id==='name'?'names':e.target.id==='how'?'how':0;if(!f)return;S[f][S.k]=e.target.value;save();app.querySelector('.go').disabled=!e.target.value.trim()});
+
+/* gestes : swipe des cartes et glisser-déposer des mots */
+document.addEventListener('pointerdown',e=>{
+  block=false;if(e.button||drag)return;
+  const c=e.target.closest('.sw:not(.b)'),w=e.target.closest('[data-w]'),el=c||w;if(!el)return;
+  drag={el,card:!!c,id:e.pointerId,x:e.clientX,y:e.clientY,on:false};
+  try{el.setPointerCapture(e.pointerId)}catch{}
+});
+const over=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.g,#cloud');
+document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.on){if(Math.hypot(dx,dy)<7)return;drag.on=true;
+    if(!drag.card){const q=drag.ghost=document.createElement('div');q.className='w ghost';q.textContent=drag.el.dataset.w;document.body.append(q);drag.el.style.opacity=.3}}
+  if(drag.card){drag.el.style.transform=`translate(${dx}px,${dy*.3}px) rotate(${dx/18}deg)`;drag.el.querySelector('.y').style.opacity=Math.min(1,Math.max(0,dx/80));drag.el.querySelector('.n').style.opacity=Math.min(1,Math.max(0,-dx/80))}
+  else{drag.ghost.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-85%)`;const z=e.clientY>innerHeight-50?9:e.clientY<50?-9:0;if(z)scrollBy(0,z);const o=over(e);app.querySelectorAll('.g').forEach(g=>g.classList.toggle('over',g===o))}
+});
+function drop(e,cancel){
+  if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.on)return;
+  block=true;setTimeout(()=>block=false,60);
+  if(d.card){const dx=e.clientX-d.x;if(!cancel&&Math.abs(dx)>80)decide(dx>0);else{d.el.style.transform='';d.el.querySelectorAll('em').forEach(x=>x.style.opacity=0)}return}
+  d.ghost.remove();const o=cancel?null:over(e),w=d.el.dataset.w;
+  if(o?.classList.contains('g'))place(w,+o.dataset.g);else if(o&&S.grp[w]!==undefined)place(w,null);else render();
+}
+document.addEventListener('pointerup',e=>drop(e,false));document.addEventListener('pointercancel',e=>drop(e,true));
+
+function start(d){
+  try{const l=JSON.parse(localStorage.getItem(KEY));if(valid(l)){S=l;hadLocal=true}}catch{}
+  const live=d&&valid(d.S);
+  if(live&&d.S.updated>=S.updated){S=d.S;page=d.page||0;hadLocal=hadLocal||!!S.updated}
+  else if(!live)S.scr='home';
+  render();if(window.claude?.use)sync();
+}
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,page}));
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
